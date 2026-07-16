@@ -1,7 +1,7 @@
 import time
 import numpy
 import random
-from turtle import Screen, Turtle
+from turtle import Screen
 from player import Player, Bullet, INITIAL_BULLET_POSITION
 from enemy import Enemy, Boss1, INITIAL_ENEMY_POSITION, ALIEN_POSITION, Alien, Boss2, Boss3, Fire, Asteroid
 from scoreboard import ScoreBoard
@@ -44,11 +44,11 @@ for i in range(0, 25):
     bullet = Bullet()
     my_bullet.append(bullet)
 
-for i in range(0, 25):
+for i in range(0, 25): #Done
     enemy = Enemy()
     all_enemies.append(enemy)
 
-for i in range(0, 50):
+for i in range(0, 50): # Done
     red_bullet = Bullet(type='enemy1')
     enemy_bullets.append(red_bullet)
 
@@ -61,15 +61,15 @@ for i in range(0, 4):
     all_asteroids.append(asteroid)
 
 
-def reset_bullet(bullet_list):
+def reset_bullet(bullet_list): #Done with enemy
     for bullet in bullet_list:
         if abs(bullet.ycor()) > 300:
             bullet.goto(INITIAL_BULLET_POSITION, INITIAL_BULLET_POSITION)
 
 
-def move_bullet(bullet_list):
+def move_bullet(bullet_list): #Done with enemy
     for bullet in bullet_list:
-        if bullet.ycor() > -300:
+        if bullet.ycor() != INITIAL_BULLET_POSITION:
             bullet.move()
 
 
@@ -82,7 +82,6 @@ boss3_asteroid_speed = 0
 score = 0
 
 is_winning = None
-one_time_condition1 = True
 mode = "basic"
 
 boss3_state = "up"
@@ -100,7 +99,7 @@ while is_winning is None:
         else:
             mode = all_bosses[upcoming_boss]
 
-    # Check enemy's bullet collision
+    # Check enemy's bullet collision -> DONE
     for red_bullet in enemy_bullets:
         if abs(red_bullet.distance(player)) <= 22:
             is_winning = False
@@ -111,7 +110,7 @@ while is_winning is None:
     move_bullet(enemy_bullets)
     reset_bullet(enemy_bullets)
 
-    # check my Bullet Collision
+    # check my Bullet Collision -> NEED GAME's update
     for bullet in my_bullet:
         for enemy in all_enemies:
             if abs(bullet.distance(enemy)) < 40:
@@ -119,13 +118,14 @@ while is_winning is None:
                 enemy.goto(random.randint(-250, 250), random.randint(300, 1500))
                 scoreboard.update_score(1)
 
-    # check Losing
+    # check Direct Collision -> DONE
     for enemy in all_enemies:
         if abs(player.distance(enemy)) < 50:
             is_winning = False
             break
 
     if mode == "basic":
+        #Moving Enemy -> DONE
         for enemy in all_enemies:
             enemy.move()
             if enemy.ycor() < 200:
@@ -142,10 +142,10 @@ while is_winning is None:
                     alpha = numpy.arcsin((abs(enemy.xcor() - player.xcor())) / abs(player.distance(enemy))) * 180 / 3.14
                     enemy.setheading(-90 + alpha)
 
-        # Enemy Bullet
+        # Enemy Bullet -> DONE
         for enemy in all_enemies:
             if round(enemy.ycor()) % enemy_bullet_interval == 0 and enemy.ycor() < 300:
-                for red_bullet in enemy_bullets:
+                for red_bullet in enemy_bullets: # Done
                     if red_bullet.ycor() == INITIAL_BULLET_POSITION:
                         red_bullet.goto(enemy.xcor(), enemy.ycor())
                         break

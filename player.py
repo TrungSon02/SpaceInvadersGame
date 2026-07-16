@@ -30,7 +30,6 @@ class Player(Turtle):
         onmove(self.screen, self.goto_handler)
 
 
-
 class Bullet(Turtle):
     def __init__(self, **kwargs):
         super().__init__()
