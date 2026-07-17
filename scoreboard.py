@@ -27,5 +27,5 @@ class ScoreBoard(Turtle):
     def win(self):
         self.penup()
         self.goto(0,0)
-        self.color("red")
+        self.color("green")
         self.write(f"You WIN! Your final score was {self.score}", align=ALIGNMENT, font=ANNOUNCEMENT_FONT)

@@ -19,7 +19,7 @@ class Enemy(Turtle):
 class Boss1(Turtle):
     def __init__(self):
         super().__init__()
-        self.shape("image/boss1.gif")
+        self.shape("image/plane.gif")
         self.penup()
         self.setheading(-90)
         self.goto(INITIAL_ENEMY_POSITION, INITIAL_ENEMY_POSITION)
@@ -43,7 +43,7 @@ class Alien(Turtle):
         self.goto(INITIAL_ENEMY_POSITION, INITIAL_ENEMY_POSITION)
 
     def move(self):
-        if self.ycor() != INITIAL_ENEMY_POSITION:
+        if self.ycor() != INITIAL_ENEMY_POSITION: # NOTE: I REMOVE THIS PART IN BULLET
             self.forward(2.5)
 
 class Boss2(Turtle):

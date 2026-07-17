@@ -16,8 +16,8 @@ screen.setup(width=SCREEN_SIZE, height=SCREEN_SIZE)
 screen.tracer(0)
 screen.addshape("image/spaceship.gif")
 screen.addshape("image/enemy_1.gif")
-screen.addshape("image/boss1.gif")
-screen.addshape("image/boss1_damaged.gif")
+screen.addshape("image/plane.gif")
+screen.addshape("image/plane_damaged.gif")
 screen.addshape("image/alien.gif")
 screen.addshape("image/big_UFO.gif")
 screen.addshape("image/big_UFO_damaged.gif")
@@ -154,12 +154,12 @@ while is_winning is None:
         if not boss1.spawn():
             #Reset back the shape of the boss
             if timer > shape_reset_mark + 10:
-                boss1.shape("image/boss1.gif")
+                boss1.shape("image/plane.gif")
 
             for bullet in my_bullet:
                 #Boss hit
                 if bullet.distance(boss1) < 70:
-                    boss1.shape("image/boss1_damaged.gif")
+                    boss1.shape("image/plane_damaged.gif")
                     shape_reset_mark = timer
                     boss_hit = boss_hit + 1
                     scoreboard.update_score(1)
@@ -204,7 +204,7 @@ while is_winning is None:
             if boss_hit >= boss1.health:
                 boss1.goto(INITIAL_ENEMY_POSITION, INITIAL_ENEMY_POSITION)
                 mode = "basic"
-                boss1.shape("image/boss1.gif")
+                boss1.shape("image/plane.gif")
                 boss_hit = 0
                 timer = timer % 50
                 upcoming_boss = upcoming_boss + 1

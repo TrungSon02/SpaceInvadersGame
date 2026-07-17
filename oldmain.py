@@ -10,38 +10,11 @@ enemy_bullets = []
 all_aliens = []
 all_asteroids = []
 
-
-for i in range(0, 25):
-    bullet = Bullet()
-    my_bullet.append(bullet)
-
-for i in range(0, 25): #Done
-    enemy = Enemy()
-    all_enemies.append(enemy)
-
-for i in range(0, 50): # Done
-    red_bullet = Bullet(type='enemy1')
-    enemy_bullets.append(red_bullet)
-
-for i in range(0, 20):
-    alien = Alien()
-    all_aliens.append(alien)
-
 for i in range(0, 4):
     asteroid = Asteroid()
     all_asteroids.append(asteroid)
 
 
-def reset_bullet(bullet_list): #Done with enemy
-    for bullet in bullet_list:
-        if abs(bullet.ycor()) > 300:
-            bullet.goto(INITIAL_BULLET_POSITION, INITIAL_BULLET_POSITION)
-
-
-def move_bullet(bullet_list): #Done with enemy
-    for bullet in bullet_list:
-        if bullet.ycor() != INITIAL_BULLET_POSITION:
-            bullet.move()
 
 
 timer = 0
@@ -58,32 +31,17 @@ mode = "basic"
 boss3_state = "up"
 
 while is_winning is None:
-    if timer % 2500 == 0 and mode == "basic":
-        if upcoming_boss == 3:
-            is_winning = True
-            pass
-        else:
-            mode = all_bosses[upcoming_boss]
-
-    # check my Bullet Collision -> NEED GAME's update
-    for bullet in my_bullet:
-        for enemy in all_enemies:
-            if abs(bullet.distance(enemy)) < 40:
-                bullet.goto(INITIAL_BULLET_POSITION, INITIAL_BULLET_POSITION)
-                enemy.goto(random.randint(-250, 250), random.randint(300, 1500))
-                scoreboard.update_score(1)
-
-    elif mode == "boss1":
+    if mode == "boss1":
         #Shooting boss
         if not boss1.spawn():
             #Reset back the shape of the boss
             if timer > shape_reset_mark + 10:
-                boss1.shape("image/boss1.gif")
+                boss1.shape("image/plane.gif")
 
             for bullet in my_bullet:
                 #Boss hit
                 if bullet.distance(boss1) < 70:
-                    boss1.shape("image/boss1_damaged.gif")
+                    boss1.shape("image/plane_damaged.gif")
                     shape_reset_mark = timer
                     boss_hit = boss_hit + 1
                     scoreboard.update_score(1)
@@ -128,7 +86,7 @@ while is_winning is None:
             if boss_hit >= boss1.health:
                 boss1.goto(INITIAL_ENEMY_POSITION, INITIAL_ENEMY_POSITION)
                 mode = "basic"
-                boss1.shape("image/boss1.gif")
+                boss1.shape("image/plane.gif")
                 boss_hit = 0
                 timer = timer % 50
                 upcoming_boss = upcoming_boss + 1
@@ -136,51 +94,6 @@ while is_winning is None:
 
                 for alien in all_aliens:
                     alien.goto(INITIAL_ENEMY_POSITION, INITIAL_ENEMY_POSITION)
-    elif mode == "boss2":
-        if not boss2.spawn():
-            boss2.move()
-            #Retrieve Boss Original Shape
-            if timer > shape_reset_mark + 10:
-                boss2.shape("image/big_UFO.gif")
-
-            #Get Enemy Bullet
-            if timer % 30 == 0:
-                for enemy_bullet in enemy_bullets:
-                    if enemy_bullet.ycor() == INITIAL_BULLET_POSITION:
-                        enemy_bullet.goto(random.randint(round(boss2.xcor()) - 65, round(boss2.xcor()) + 65), 159)
-                        break
-
-            #Shoot Enemy Bullet
-            for enemy_bullet in enemy_bullets:
-                if enemy_bullet.ycor() != INITIAL_BULLET_POSITION:
-                    enemy_bullet.move()
-
-            #Check Bullet hitting Boss
-            for bullet in my_bullet:
-                if abs(bullet.distance(boss2)) < 130:
-                    boss_hit = boss_hit + 1
-                    bullet.goto(INITIAL_BULLET_POSITION, INITIAL_BULLET_POSITION)
-                    boss2.shape("image/big_UFO_damaged.gif")
-                    shape_reset_mark = timer
-                    scoreboard.update_score(1)
-
-            #Check Player - Boss collision
-            if player.distance(boss2) < 110:
-                is_winning = False
-
-            #Boss killed
-            if boss_hit >= boss2.health:
-                boss2.goto(INITIAL_ENEMY_POSITION, INITIAL_ENEMY_POSITION)
-                mode = "basic"
-                boss2.shape("image/big_UFO.gif")
-                boss_hit = 0
-                timer = timer % 50
-                upcoming_boss = upcoming_boss + 1
-                scoreboard.update_score(30)
-                boss2.start = True
-
-                for red_bullet in enemy_bullets:
-                    red_bullet.goto(INITIAL_BULLET_POSITION, INITIAL_BULLET_POSITION)
     elif mode == "boss3":
         # Check My Bullet's Collision
         for bullet in my_bullet:
@@ -299,20 +212,6 @@ while is_winning is None:
             elif abs(player.distance(fire)) <= 65:
                 is_winning = False
 
-    # My Bullet
-    if timer % 50 == 0:
-        for bullet in my_bullet:
-            if bullet.ycor() == INITIAL_BULLET_POSITION:
-                bullet.goto(player.xcor(), player.ycor())
-                break
-    move_bullet(my_bullet)
-    reset_bullet(my_bullet)
 
 
 
-if not is_winning:
-    scoreboard.lose()
-else:
-    scoreboard.win()
-
-screen.mainloop()
