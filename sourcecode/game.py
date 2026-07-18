@@ -1,7 +1,7 @@
 import time
 from turtle import Screen
 from sourcecode.player.player import Player
-from sourcecode.enemy.enemy import BasicWave, UFO
+from sourcecode.enemy.enemy import BasicWave, UFO, Plane, Dragon
 from scoreboard import ScoreBoard
 
 
@@ -34,7 +34,7 @@ class Game:
         self.screen.addshape("../image/big_UFO_damaged.gif")
         self.screen.addshape("../image/dragon.gif")
         self.screen.addshape("../image/fire.gif")
-        self.screen.addshape("../image/boss3_damaged.gif")
+        self.screen.addshape("../image/dragon_damaged.gif")
         self.screen.addshape("../image/asteroid.gif")
 
     def set_up_enemy(self):
@@ -43,6 +43,14 @@ class Game:
 
         ufo = UFO()
         self.enemies.append(ufo)
+        self.enemies.append(basic_wave)
+
+        plane = Plane()
+        self.enemies.append(plane)
+        self.enemies.append(basic_wave)
+
+        dragon = Dragon()
+        self.enemies.append(dragon)
         self.enemies.append(basic_wave)
 
     def change_mode(self):
@@ -60,14 +68,15 @@ class Game:
 
             #Player Part
             self.player.move()
-            self.player.shoot()
+            if self.enemies[self.current_enemy_id].spawned:
+                self.player.shoot()
 
             #Enemy Part
             if not self.enemies[self.current_enemy_id].spawned:
                 self.enemies[self.current_enemy_id].spawn()
             else:
                 self.enemies[self.current_enemy_id].move(self.player.xcor(), self.player.ycor())
-                self.enemies[self.current_enemy_id].shoot()
+                self.enemies[self.current_enemy_id].shoot(self.player.xcor(), self.player.ycor())
 
                 # Player - Enemy interaction
                 if self.enemies[self.current_enemy_id].check_own_bullet_collision(self.player.xcor(), self.player.ycor()) or self.enemies[self.current_enemy_id].check_direct_collision(self.player.xcor(), self.player.ycor()):
@@ -75,7 +84,7 @@ class Game:
 
                 for bullet in self.player.bullets:
                     point = self.enemies[self.current_enemy_id].process_player_bullet(bullet.xcor(), bullet.ycor())
-                    if point != 0:
+                    if point > 0:
                         bullet.reset_bullet()
                         self.scoreboard.update_score(point)
 

@@ -23,7 +23,7 @@ screen.addshape("image/big_UFO.gif")
 screen.addshape("image/big_UFO_damaged.gif")
 screen.addshape("image/dragon.gif")
 screen.addshape("image/fire.gif")
-screen.addshape("image/boss3_damaged.gif")
+screen.addshape("image/dragon_damaged.gif")
 screen.addshape("image/asteroid.gif")
 
 player = Player(screen)
@@ -269,7 +269,7 @@ while is_winning is None:
                 if not boss3.first_encounter:
                     boss_hit = boss_hit + 1
                     scoreboard.update_score(1)
-                    boss3.shape("image/boss3_damaged.gif")
+                    boss3.shape("image/dragon_damaged.gif")
                 bullet.goto(INITIAL_BULLET_POSITION, INITIAL_BULLET_POSITION)
                 shape_reset_mark = timer
 

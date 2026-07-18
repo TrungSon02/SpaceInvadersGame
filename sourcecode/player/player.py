@@ -1,5 +1,5 @@
 from turtle import Screen, Turtle
-from sourcecode.trajectory.bullet import BasicBullet
+from sourcecode.trajectory.bullet import BasicPlayerBullet
 
 PLAYER_POSITION = -250
 INITIAL_BULLET_POSITION = -1500
@@ -22,7 +22,7 @@ class Player(Turtle):
         self.setheading(0)
         self.bullets = []
         self.set_up_bullets()
-        self.SHOOT_INTERVAL = 70
+        self.SHOOT_INTERVAL = 60
         self.timer = 0
 
         self.goto(0, PLAYER_POSITION)
@@ -37,7 +37,7 @@ class Player(Turtle):
 
     def set_up_bullets(self):
         for i in range(0, 15):
-            bullet = BasicBullet()
+            bullet = BasicPlayerBullet()
             self.bullets.append(bullet)
 
     def shoot(self):
