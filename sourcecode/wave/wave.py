@@ -1,4 +1,7 @@
-from sourcecode.enemy.enemy import BasicEnemy, UFO, Plane, Dragon
+from sourcecode.enemy.basic_enemy import BasicEnemy
+from sourcecode.enemy.ufo import UFO
+from sourcecode.enemy.plane import Plane
+from sourcecode.enemy.dragon import Dragon
 
 class BaseWave:
     def __init__(self):
@@ -31,6 +34,7 @@ class BasicWave(BaseWave):
         super().__init__()
         self.enemies = []
         self.timer = 0
+        self.is_boss = False
         self.set_up_data()
 
     def set_up_data(self):
@@ -90,6 +94,7 @@ class SingleBossWave(BaseWave):
     def __init__(self, boss):
         super().__init__()
         self.boss = boss
+        self.is_boss = True
 
     def spawn(self):
         if self.boss.spawn():

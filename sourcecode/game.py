@@ -1,11 +1,12 @@
 import time
 from turtle import Screen
 from sourcecode.player.player import Player
-from sourcecode.enemy.stage import BasicWave, UFOWave, PlaneWave, DragonWave
-from scoreboard import ScoreBoard
+from sourcecode.wave.wave import BasicWave, UFOWave, PlaneWave, DragonWave
+from sourcecode.scoreboard.scoreboard import ScoreBoard
 
 
 SCREEN_SIZE = 600
+
 
 class Game:
     def __init__(self):
@@ -17,6 +18,7 @@ class Game:
         self.scoreboard = ScoreBoard()
         self.current_wave_id = 0
         self.is_winning = None
+        self.is_announced = False
 
         self.process_game()
 
@@ -58,7 +60,6 @@ class Game:
         if self.current_wave_id == len(self.waves):
             self.is_winning = True
 
-
     def process_game(self):
         timer = 0
         while self.is_winning is None:
@@ -66,14 +67,17 @@ class Game:
             self.screen.update()
             timer = timer + 1
 
-            #Player Part
+            # Player Part
             self.player.move()
             if self.waves[self.current_wave_id].spawned:
                 self.player.shoot()
 
-            #Enemy Part
+            # Enemy Part
             if not self.waves[self.current_wave_id].spawned:
                 self.waves[self.current_wave_id].spawn()
+                if self.waves[self.current_wave_id].is_boss and not self.is_announced:
+                    self.scoreboard.boss_announcement()
+                    self.is_announced = True
             else:
                 self.waves[self.current_wave_id].move(self.player.xcor(), self.player.ycor())
                 self.waves[self.current_wave_id].shoot(self.player.xcor(), self.player.ycor())
@@ -93,6 +97,7 @@ class Game:
             if not self.waves[self.current_wave_id].is_alive():
                 self.change_mode()
                 self.player.reset_all_bullets()
+                self.is_announced = False
 
         if not self.is_winning:
             self.scoreboard.lose()
@@ -100,5 +105,3 @@ class Game:
             self.scoreboard.win()
 
         self.screen.mainloop()
-
-

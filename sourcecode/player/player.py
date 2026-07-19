@@ -1,5 +1,5 @@
 from turtle import Screen, Turtle
-from sourcecode.trajectory.bullet import BasicPlayerBullet
+from sourcecode.trajectory.basic_bullet import BasicPlayerBullet
 
 PLAYER_POSITION = -250
 INITIAL_BULLET_POSITION = -1500
