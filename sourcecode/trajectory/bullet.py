@@ -18,11 +18,11 @@ class BaseBullet(Turtle):
         self.goto(INITIAL_BULLET_POSITION, INITIAL_BULLET_POSITION)
 
     def check_bullet_collision(self, player_xcor, player_ycor):
-        pass
+        return False
 
 
 class BasicPlayerBullet(BaseBullet):
-    def __init__(self, **kwargs):
+    def __init__(self):
         super().__init__(speed=1)
         self.shape("square")
         self.color("white")
@@ -48,12 +48,12 @@ class BasicEnemyBullet(BaseBullet):
 
 
 class Alien(BaseBullet):
+    ALIEN_POSITION = [(-221, 156), (-186, 160), (-160, 179), (-139, 174), (-82, 172), (221, 156), (186, 160),
+                      (160, 179), (139, 174), (82, 172)]
     def __init__(self):
         super().__init__(speed=2.5)
         self.shape("../image/alien.gif")
         self.setheading(-90)
-        self.ALIEN_POSITION = [(-221, 156), (-186, 160), (-160, 179), (-139, 174), (-82, 172), (221, 156), (186, 160),
-                          (160, 179), (139, 174), (82, 172)]
 
     def check_bullet_collision(self, player_xcor, player_ycor):
         if abs(self.distance((player_xcor, player_ycor))) <= 27:
@@ -62,6 +62,10 @@ class Alien(BaseBullet):
                 self.ycor() - player_ycor) <= 10:
             return True
         return False
+
+    def reset_bullet(self):
+        super().reset_bullet()
+        self.setheading(-90)
 
 class Fire(BaseBullet):
     def __init__(self):
@@ -89,17 +93,17 @@ class Fire(BaseBullet):
 
 
 class Asteroid(BaseBullet):
+    POSITION_LIST = [(-249, 163), (-121, 185), (106, 180), (217, 156)]
     def __init__(self):
-        super().__init__(speed=3)
+        super().__init__(speed=2.5)
         self.shape("../image/asteroid.gif")
-        self.POSITION_LIST = [(-249, 163), (-121, 185), (106, 180), (217, 156)]
         self.alpha = None
 
 
-    def get_alpha(self, x, y):
+    def get_and_set_alpha(self, x, y):
         try:
             self.alpha = numpy.arctan(abs(y - self.ycor()) / abs(x - self.xcor())) * 180 / 3.14
-        except:
+        except ZeroDivisionError:
             self.alpha = 90
 
         if self.xcor() < x:
@@ -113,3 +117,7 @@ class Asteroid(BaseBullet):
         if abs(self.distance((player_xcor, player_ycor))) <= 77:
             return True
         return False
+
+    def move(self):
+        super().move()
+        self.speed = random.uniform(2,3)

@@ -1,7 +1,7 @@
 import time
 from turtle import Screen
 from sourcecode.player.player import Player
-from sourcecode.enemy.enemy import BasicWave, UFO, Plane, Dragon
+from sourcecode.enemy.stage import BasicWave, UFOWave, PlaneWave, DragonWave
 from scoreboard import ScoreBoard
 
 
@@ -10,12 +10,12 @@ SCREEN_SIZE = 600
 class Game:
     def __init__(self):
         self.screen = Screen()
-        self.enemies = []
+        self.waves = []
         self.set_up_screen()
         self.player = Player(self.screen)
         self.set_up_enemy()
         self.scoreboard = ScoreBoard()
-        self.current_enemy_id = 0
+        self.current_wave_id = 0
         self.is_winning = None
 
         self.process_game()
@@ -39,23 +39,23 @@ class Game:
 
     def set_up_enemy(self):
         basic_wave = BasicWave()
-        self.enemies.append(basic_wave)
+        self.waves.append(basic_wave)
 
-        ufo = UFO()
-        self.enemies.append(ufo)
-        self.enemies.append(basic_wave)
+        ufo_wave = UFOWave()
+        self.waves.append(ufo_wave)
+        self.waves.append(basic_wave)
 
-        plane = Plane()
-        self.enemies.append(plane)
-        self.enemies.append(basic_wave)
+        plane_wave = PlaneWave()
+        self.waves.append(plane_wave)
+        self.waves.append(basic_wave)
 
-        dragon = Dragon()
-        self.enemies.append(dragon)
-        self.enemies.append(basic_wave)
+        dragon_wave = DragonWave()
+        self.waves.append(dragon_wave)
+        self.waves.append(basic_wave)
 
     def change_mode(self):
-        self.current_enemy_id = self.current_enemy_id + 1
-        if self.current_enemy_id == len(self.enemies):
+        self.current_wave_id = self.current_wave_id + 1
+        if self.current_wave_id == len(self.waves):
             self.is_winning = True
 
 
@@ -68,29 +68,31 @@ class Game:
 
             #Player Part
             self.player.move()
-            if self.enemies[self.current_enemy_id].spawned:
+            if self.waves[self.current_wave_id].spawned:
                 self.player.shoot()
 
             #Enemy Part
-            if not self.enemies[self.current_enemy_id].spawned:
-                self.enemies[self.current_enemy_id].spawn()
+            if not self.waves[self.current_wave_id].spawned:
+                self.waves[self.current_wave_id].spawn()
             else:
-                self.enemies[self.current_enemy_id].move(self.player.xcor(), self.player.ycor())
-                self.enemies[self.current_enemy_id].shoot(self.player.xcor(), self.player.ycor())
+                self.waves[self.current_wave_id].move(self.player.xcor(), self.player.ycor())
+                self.waves[self.current_wave_id].shoot(self.player.xcor(), self.player.ycor())
 
                 # Player - Enemy interaction
-                if self.enemies[self.current_enemy_id].check_own_bullet_collision(self.player.xcor(), self.player.ycor()) or self.enemies[self.current_enemy_id].check_direct_collision(self.player.xcor(), self.player.ycor()):
+                if self.waves[self.current_wave_id].check_own_bullet_collision(self.player.xcor(), self.player.ycor()) or self.waves[self.current_wave_id].check_direct_collision(self.player.xcor(), self.player.ycor()):
                     self.is_winning = False
 
                 for bullet in self.player.bullets:
-                    point = self.enemies[self.current_enemy_id].process_player_bullet(bullet.xcor(), bullet.ycor())
-                    if point > 0:
+                    point = self.waves[self.current_wave_id].process_player_bullet(bullet.xcor(), bullet.ycor())
+                    if point != 0:
                         bullet.reset_bullet()
-                        self.scoreboard.update_score(point)
+                        if point > 0:
+                            self.scoreboard.update_score(point)
 
             # Change Mode
-            if not self.enemies[self.current_enemy_id].is_alive():
+            if not self.waves[self.current_wave_id].is_alive():
                 self.change_mode()
+                self.player.reset_all_bullets()
 
         if not self.is_winning:
             self.scoreboard.lose()
