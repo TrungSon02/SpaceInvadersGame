@@ -61,11 +61,9 @@ class Game:
             self.is_winning = True
 
     def process_game(self):
-        timer = 0
         while self.is_winning is None:
             time.sleep(0.007)
             self.screen.update()
-            timer = timer + 1
 
             # Player Part
             self.player.move()

@@ -31,4 +31,4 @@ class Asteroid(BaseBullet):
 
     def move(self):
         super().move()
-        self.speed = random.uniform(2, 3)
+        self.speed = random.uniform(1, 3.5)

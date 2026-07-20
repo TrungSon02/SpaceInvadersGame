@@ -103,6 +103,7 @@ class SingleBossWave(BaseWave):
     def move(self, player_xcor, player_ycor):
         self.boss.move(player_xcor, player_ycor)
 
+
     def shoot(self, player_xcor, player_ycor):
         if not self.boss.attackable:
             return
@@ -138,3 +139,8 @@ class DragonWave(SingleBossWave):
         if not self.boss.attackable:
             return
         self.boss.shoot_at_player(player_xcor, player_ycor)
+
+    def move(self, player_xcor, player_ycor):
+        super().move(player_xcor, player_ycor)
+        if self.boss.is_phase_completed():
+            self.boss.change_phase()
